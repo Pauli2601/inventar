@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Vorratsliste</title>
+  <link rel="stylesheet" href="style.css" />
+<!-- Firebase SDKs -->
+<script src="https://www.gstatic.com/firebasejs/10.5.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.5.0/firebase-firestore.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Vorratsliste</h1>
+    <div class="header-actions">
+      <button id="btn-new">Neuer Artikel</button>
+      <button id="btn-scan">Barcode scannen</button>
+      <input id="search" placeholder="Suche nach Artikel oder Barcode" />
+    </div>
+  </header>
+
+  <main>
+    <section id="table-wrap">
+      <table id="items-table" aria-live="polite">
+        <thead>
+          <tr>
+            <th>Artikel</th>
+            <th>MHD</th>
+            <th>Anzahl</th>
+            <th>Kategorie</th>
+            <th>Barcode</th>
+            <th>Aktionen</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <div id="empty-msg" class="muted">Keine Einträge</div>
+    </section>
+  </main>
+
+  <!-- Modal / Form -->
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <h2 id="modal-title">Neuer Artikel</h2>
+      <form id="item-form">
+        <label>Artikelname
+          <input name="artikelname" required />
+        </label>
+        <label>MHD
+          <input name="mhd" type="date" />
+        </label>
+        <label>Anzahl
+          <input name="anzahl" type="number" min="0" value="1" />
+        </label>
+        <label>Kategorie
+          <input name="kategorie" />
+        </label>
+        <label>Barcode
+          <input name="barcode" />
+        </label>
+        <div class="form-actions">
+          <button type="submit" id="save-btn">Speichern</button>
+          <button type="button" id="cancel">Abbrechen</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Video-Container für Scan (dynamisch) -->
+  <div id="scanner" class="modal hidden">
+    <div class="modal-content">
+      <h2>Scannen</h2>
+      <div id="video-container"></div>
+      <div class="form-actions">
+        <button id="stop-scan">Stop</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
